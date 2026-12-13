@@ -38,20 +38,26 @@ export default function OffersPage({ onNavigate }) {
       {/* Hero Promo Banner */}
       <div
         style={{
-          background: 'linear-gradient(115deg, #991B1B 0%, #DC2626 60%, #EA580C 100%)',
+          backgroundImage: `linear-gradient(90deg, rgba(153, 27, 27, 0.88) 0%, rgba(185, 28, 28, 0.42) 48%, rgba(0, 0, 0, 0) 75%), url('./images/hero-offers.png')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'right center',
           borderRadius: 20,
-          padding: 18,
+          padding: '20px 18px',
+          minHeight: 142,
           color: '#FFFFFF',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
           marginBottom: 16,
           boxShadow: '0 10px 24px rgba(220, 38, 38, 0.25)',
         }}
       >
-        <div>
-          <div style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.15 }}>Flat 50% OFF</div>
-          <div style={{ fontSize: 13.5, opacity: 0.94, marginTop: 4 }}>on Your First Food Order</div>
+        <div style={{ maxWidth: '58%' }}>
+          <div style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.15, textShadow: '0 2px 6px rgba(0,0,0,0.35)' }}>
+            Flat 50% OFF
+          </div>
+          <div style={{ fontSize: 13.5, opacity: 0.96, marginTop: 4, textShadow: '0 1px 4px rgba(0,0,0,0.35)' }}>
+            on Your First Food Order
+          </div>
           <button
             onClick={() => onNavigate('food')}
             style={{
@@ -64,16 +70,12 @@ export default function OffersPage({ onNavigate }) {
               fontWeight: 800,
               fontSize: 13,
               cursor: 'pointer',
+              boxShadow: '0 4px 12px rgba(0,0,0,0.2)',
             }}
           >
             Order Now →
           </button>
         </div>
-        <img
-          src="./images/cat-food.png"
-          alt="50% Off Food"
-          style={{ width: 112, height: 92, objectFit: 'cover', borderRadius: 16 }}
-        />
       </div>
 
       {/* Top Offers Grid */}
