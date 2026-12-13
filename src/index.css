@@ -684,6 +684,19 @@ body {
   animation: fadeInUp 0.25s ease-out;
 }
 
+@keyframes float3d {
+  0%, 100% {
+    transform: perspective(600px) rotateY(-4deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(600px) rotateY(-2deg) translateY(-6px);
+  }
+}
+
+.animate-float-3d {
+  animation: float3d 3.5s ease-in-out infinite;
+}
+
 /* Modal Sheet */
 .modal-backdrop {
   position: fixed;

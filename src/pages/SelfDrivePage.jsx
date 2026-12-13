@@ -270,25 +270,29 @@ export default function SelfDrivePage({ city, onPlaceOrder }) {
       {/* Hero Banner */}
       <div
         style={{
-          background: 'linear-gradient(125deg, #003594 0%, #0284C7 65%, #65C900 100%)',
+          backgroundImage: `linear-gradient(90deg, rgba(0, 42, 130, 0.85) 0%, rgba(0, 78, 196, 0.35) 48%, rgba(0, 0, 0, 0.08) 100%), url('./images/hero-selfdrive.png')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'right center',
           borderRadius: 22,
-          padding: 16,
+          padding: '16px 16px 12px',
+          minHeight: 136,
           color: '#FFFFFF',
+          display: 'flex',
+          flexDirection: 'column',
+          justifyContent: 'space-between',
           marginBottom: 14,
+          boxShadow: '0 10px 24px rgba(0, 78, 196, 0.2)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ maxWidth: '54%' }}>
-            <h2 style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.15 }}>Self-Drive Cars</h2>
-            <p style={{ fontSize: 12, opacity: 0.92, marginTop: 4 }}>Rent a car, drive at your own pace</p>
-          </div>
-          <img
-            src="./images/cat-selfdrive.png"
-            alt="Self Drive SUV"
-            style={{ width: 124, height: 84, objectFit: 'cover', borderRadius: 14 }}
-          />
+        <div style={{ maxWidth: '56%' }}>
+          <h2 style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.15, textShadow: '0 2px 6px rgba(0,0,0,0.35)' }}>
+            Self-Drive Cars
+          </h2>
+          <p style={{ fontSize: 12, opacity: 0.95, marginTop: 4, textShadow: '0 1px 4px rgba(0,0,0,0.35)' }}>
+            Rent a car, drive at your own pace
+          </p>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 12, fontSize: 11, fontWeight: 700 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 18, fontSize: 11, fontWeight: 700, textShadow: '0 1px 4px rgba(0,0,0,0.45)' }}>
           <span>
             <i className="fa-solid fa-calendar-check" /> Flexible Plans
           </span>

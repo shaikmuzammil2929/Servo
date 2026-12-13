@@ -221,32 +221,33 @@ export default function CateringPage({ onPlaceOrder }) {
       {/* Hero Banner */}
       <div
         style={{
-          background: 'linear-gradient(125deg, #064E3B 0%, #0F766E 65%, #16A34A 100%)',
+          backgroundImage: `linear-gradient(90deg, rgba(6, 78, 59, 0.88) 0%, rgba(15, 118, 110, 0.42) 50%, rgba(0, 0, 0, 0.1) 100%), url('./images/hero-catering.png')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'right center',
           borderRadius: 22,
           padding: 16,
           color: '#FFFFFF',
           marginBottom: 14,
+          boxShadow: '0 10px 24px rgba(6, 78, 59, 0.25)',
         }}
       >
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-          <div style={{ maxWidth: '56%' }}>
-            <h2 style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.15 }}>Catering Services</h2>
-            <p style={{ fontSize: 12, opacity: 0.92, marginTop: 4 }}>Delicious Food for Every Occasion</p>
-          </div>
-          <img
-            src="./images/cat-catering.png"
-            alt="Catering"
-            style={{ width: 115, height: 82, objectFit: 'cover', borderRadius: 14 }}
-          />
+        <div style={{ maxWidth: '58%' }}>
+          <h2 style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.15, textShadow: '0 2px 6px rgba(0,0,0,0.35)' }}>
+            Catering Services
+          </h2>
+          <p style={{ fontSize: 12, opacity: 0.95, marginTop: 4, textShadow: '0 1px 4px rgba(0,0,0,0.35)' }}>
+            Delicious Food for Every Occasion
+          </p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, marginTop: 12 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 6, marginTop: 18 }}>
           {['Bulk Catering', 'Event Catering', 'Corporate Catering', 'Party Catering'].map((tag) => (
             <button
               key={tag}
               onClick={() => setView('list')}
               style={{
-                background: 'rgba(255,255,255,0.16)',
-                border: '1px solid rgba(255,255,255,0.25)',
+                background: 'rgba(6, 78, 59, 0.65)',
+                backdropFilter: 'blur(4px)',
+                border: '1px solid rgba(255,255,255,0.35)',
                 borderRadius: 12,
                 padding: '7px 4px',
                 color: '#FFFFFF',

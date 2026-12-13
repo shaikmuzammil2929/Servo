@@ -55,28 +55,27 @@ export default function RidesPage({ onPlaceOrder }) {
       {/* Hero Banner */}
       <div
         style={{
-          background: 'linear-gradient(115deg, #003594 0%, #0284C7 62%, #65C900 100%)',
+          backgroundImage: `linear-gradient(90deg, rgba(0, 53, 148, 0.88) 0%, rgba(2, 132, 199, 0.42) 48%, rgba(0, 0, 0, 0) 75%), url('./images/hero-rides.png')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'right center',
           borderRadius: 22,
-          padding: '16px 16px',
+          padding: '18px 16px',
+          minHeight: 124,
           color: '#FFFFFF',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
           marginBottom: 12,
           boxShadow: '0 10px 24px rgba(0, 78, 196, 0.2)',
         }}
       >
-        <div style={{ maxWidth: '58%' }}>
-          <h2 style={{ fontSize: 21, fontWeight: 800, marginBottom: 4 }}>Rides & Parcel</h2>
-          <p style={{ fontSize: 12.5, opacity: 0.94, lineHeight: 1.35 }}>
+        <div style={{ maxWidth: '52%' }}>
+          <h2 style={{ fontSize: 21, fontWeight: 800, marginBottom: 4, textShadow: '0 2px 6px rgba(0,0,0,0.35)' }}>
+            Rides & Parcel
+          </h2>
+          <p style={{ fontSize: 12.5, opacity: 0.96, lineHeight: 1.35, textShadow: '0 1px 4px rgba(0,0,0,0.35)' }}>
             Book bike, auto, cab or send parcels instantly
           </p>
         </div>
-        <img
-          src="./images/cat-rides.png"
-          alt="Rides & Parcel"
-          style={{ width: 112, height: 82, objectFit: 'cover', borderRadius: 14 }}
-        />
       </div>
 
       {/* Segmented Toggle */}

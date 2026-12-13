@@ -200,19 +200,21 @@ export default function FoodPage({ onPlaceOrder, user }) {
       {/* Food Fest Offer Banner */}
       <div
         style={{
-          background: 'linear-gradient(115deg, #14532D 0%, #22C55E 65%, #15803D 100%)',
+          backgroundImage: `linear-gradient(90deg, rgba(16, 85, 36, 0.88) 0%, rgba(21, 128, 61, 0.45) 50%, rgba(0, 0, 0, 0) 75%), url('./images/hero-food.png')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'right center',
           borderRadius: 20,
-          padding: '16px 16px',
+          padding: '18px 16px',
+          minHeight: 132,
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
           color: '#FFFFFF',
           marginBottom: 10,
           boxShadow: '0 8px 20px rgba(21, 128, 61, 0.25)',
         }}
       >
         <div>
-          <div style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.15 }}>
+          <div style={{ fontSize: 22, fontWeight: 800, lineHeight: 1.15, textShadow: '0 2px 6px rgba(0,0,0,0.3)' }}>
             Food
             <br />
             Fest Offer
@@ -232,17 +234,6 @@ export default function FoodPage({ onPlaceOrder, user }) {
             Up to 50% OFF
           </span>
         </div>
-        <img
-          src="https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=260&auto=format&fit=crop&q=80"
-          alt="Biryani Feast"
-          style={{
-            width: 132,
-            height: 98,
-            objectFit: 'cover',
-            borderRadius: 16,
-            border: '2px solid rgba(255,255,255,0.4)',
-          }}
-        />
       </div>
 
       {/* Category Chips */}

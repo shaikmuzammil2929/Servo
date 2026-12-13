@@ -6,21 +6,21 @@ const HERO_SLIDES = [
     highlight: 'in One App!',
     cta: 'Book Now',
     target: 'food',
-    img: './images/hero-collage.png',
+    bg: './images/hero-home.png',
   },
   {
-    title: 'Up to 50% OFF on',
-    highlight: 'Food & Catering!',
+    title: 'Food Fest Offer',
+    highlight: 'Up to 50% OFF!',
     cta: 'Order Food',
     target: 'food',
-    img: './images/cat-food.png',
+    bg: './images/hero-food.png',
   },
   {
     title: 'Instant Rides &',
     highlight: 'Self-Drive Cars',
     cta: 'Book Ride',
     target: 'rides',
-    img: './images/cat-selfdrive.png',
+    bg: './images/hero-selfdrive.png',
   },
 ];
 
@@ -115,19 +115,25 @@ export default function HomePage({ onNavigate }) {
         )}
       </div>
 
-      {/* Hero Banner Carousel */}
+      {/* Full-Bleed Hero Banner Carousel */}
       <section className="hero-section">
-        <div className="hero-card">
-          <div className="hero-content">
-            <h2>
+        <div
+          className="hero-card"
+          style={{
+            backgroundImage: `linear-gradient(90deg, rgba(0, 42, 130, 0.85) 0%, rgba(0, 58, 160, 0.45) 48%, rgba(0, 0, 0, 0) 75%), url(${activeSlide.bg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'right center',
+            minHeight: 168,
+            padding: '18px 16px',
+          }}
+        >
+          <div className="hero-content" style={{ maxWidth: '56%' }}>
+            <h2 style={{ textShadow: '0 2px 8px rgba(0,0,0,0.35)' }}>
               {activeSlide.title} <span className="highlight">{activeSlide.highlight}</span>
             </h2>
             <button className="hero-btn" onClick={() => onNavigate(activeSlide.target)}>
               {activeSlide.cta} <i className="fa-solid fa-arrow-right" />
             </button>
-          </div>
-          <div className="hero-visuals">
-            <img src={activeSlide.img} alt={activeSlide.title} />
           </div>
         </div>
 

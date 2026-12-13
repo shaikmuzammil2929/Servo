@@ -22,9 +22,39 @@ export default function Header({
           </button>
 
           <div className="brand-box" onClick={onGoHome}>
-            <div className="brand-logo">
-              <span className="white">Sar</span>
-              <span className="green">vo</span>
+            <div className="brand-logo" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width="118" height="36" viewBox="0 0 180 54" fill="none" aria-label="Sarvo">
+                <defs>
+                  <linearGradient id="hdrSGrad" x1="10" y1="6" x2="46" y2="48" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#38BDF8" />
+                    <stop offset="45%" stopColor="#FFFFFF" />
+                    <stop offset="70%" stopColor="#86EF00" />
+                    <stop offset="100%" stopColor="#22C55E" />
+                  </linearGradient>
+                  <linearGradient id="hdrGreenGrad" x1="95" y1="6" x2="148" y2="46" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stopColor="#A3F700" />
+                    <stop offset="100%" stopColor="#4ADE80" />
+                  </linearGradient>
+                </defs>
+                {/* Green Swoosh Arc */}
+                <path
+                  d="M78 18 C108 2, 146 4, 142 22 C137 12, 108 10, 78 18 Z"
+                  fill="url(#hdrGreenGrad)"
+                />
+                <text
+                  x="10"
+                  y="42"
+                  fontFamily="Plus Jakarta Sans, sans-serif"
+                  fontWeight="900"
+                  fontSize="42"
+                  letterSpacing="-1.5"
+                >
+                  <tspan fill="url(#hdrSGrad)">S</tspan>
+                  <tspan fill="#FFFFFF">ar</tspan>
+                  <tspan fill="url(#hdrGreenGrad)">v</tspan>
+                  <tspan fill="#FFFFFF">o</tspan>
+                </text>
+              </svg>
             </div>
             <div className="brand-tagline">One tap, every service</div>
           </div>

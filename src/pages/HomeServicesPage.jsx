@@ -38,27 +38,27 @@ export default function HomeServicesPage({ onPlaceOrder }) {
       {/* Hero Banner */}
       <div
         style={{
-          background: 'linear-gradient(120deg, #003594 0%, #16A34A 100%)',
+          backgroundImage: `linear-gradient(90deg, rgba(0, 53, 148, 0.86) 0%, rgba(0, 82, 165, 0.4) 48%, rgba(0, 0, 0, 0) 75%), url('./images/hero-services.png')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'right center',
           borderRadius: 22,
-          padding: 16,
+          padding: '18px 16px',
+          minHeight: 128,
           color: '#FFFFFF',
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
           marginBottom: 14,
+          boxShadow: '0 10px 24px rgba(0, 78, 196, 0.2)',
         }}
       >
-        <div style={{ maxWidth: '60%' }}>
-          <h2 style={{ fontSize: 20, fontWeight: 800, marginBottom: 4 }}>Home Services</h2>
-          <p style={{ fontSize: 12.5, opacity: 0.94 }}>
+        <div style={{ maxWidth: '54%' }}>
+          <h2 style={{ fontSize: 21, fontWeight: 800, marginBottom: 4, textShadow: '0 2px 6px rgba(0,0,0,0.35)' }}>
+            Home Services
+          </h2>
+          <p style={{ fontSize: 12, opacity: 0.96, lineHeight: 1.35, textShadow: '0 1px 4px rgba(0,0,0,0.35)' }}>
             Verified plumbers, electricians, AC repair & cleaning at your doorstep
           </p>
         </div>
-        <img
-          src="./images/cat-services.png"
-          alt="Home Services"
-          style={{ width: 92, height: 84, objectFit: 'cover', borderRadius: 14 }}
-        />
       </div>
 
       {/* Category Filter */}
