@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 
 export default function LoginScreen({ onLoginSuccess }) {
   const [step, setStep] = useState('phone'); // 'phone' | 'otp'
@@ -6,6 +6,7 @@ export default function LoginScreen({ onLoginSuccess }) {
   const [name, setName] = useState('John Kumar');
   const [otp, setOtp] = useState(['1', '2', '3', '4']);
   const [error, setError] = useState('');
+  const otpRefs = useRef([]);
 
   const handleSendOtp = (e) => {
     e.preventDefault();
@@ -18,10 +19,28 @@ export default function LoginScreen({ onLoginSuccess }) {
   };
 
   const handleOtpChange = (idx, val) => {
-    if (!/^\d?$/.test(val)) return;
+    const clean = val.replace(/\D/g, '');
+    if (clean.length > 1) {
+      const chars = clean.slice(0, 4).split('');
+      const next = ['', '', '', ''];
+      chars.forEach((c, i) => (next[i] = c));
+      setOtp(next);
+      const focusIdx = Math.min(chars.length, 3);
+      otpRefs.current[focusIdx]?.focus();
+      return;
+    }
     const next = [...otp];
-    next[idx] = val;
+    next[idx] = clean;
     setOtp(next);
+    if (clean && idx < 3) {
+      otpRefs.current[idx + 1]?.focus();
+    }
+  };
+
+  const handleOtpKeyDown = (idx, e) => {
+    if (e.key === 'Backspace' && !otp[idx] && idx > 0) {
+      otpRefs.current[idx - 1]?.focus();
+    }
   };
 
   const handleVerify = (e) => {
@@ -154,18 +173,35 @@ export default function LoginScreen({ onLoginSuccess }) {
                 Enter the 4-digit code sent to <strong>+91 {phone}</strong> (Demo OTP: <strong>1234</strong>)
               </p>
 
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 10, marginBottom: 18 }}>
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(4, minmax(0, 56px))',
+                  justifyContent: 'center',
+                  gap: 12,
+                  marginBottom: 18,
+                }}
+              >
                 {otp.map((digit, idx) => (
                   <input
                     key={idx}
-                    type="text"
+                    ref={(el) => (otpRefs.current[idx] = el)}
+                    type="tel"
+                    inputMode="numeric"
+                    autoComplete={idx === 0 ? 'one-time-code' : 'off'}
                     maxLength={1}
                     value={digit}
                     onChange={(e) => handleOtpChange(idx, e.target.value)}
+                    onKeyDown={(e) => handleOtpKeyDown(idx, e)}
+                    aria-label={`OTP digit ${idx + 1}`}
                     style={{
+                      width: '100%',
+                      minWidth: 0,
+                      boxSizing: 'border-box',
                       height: 54,
                       borderRadius: 14,
-                      border: '2px solid #004EC4',
+                      border: digit ? '2px solid #004EC4' : '1.5px solid #CBD5E1',
+                      background: '#F8FAFC',
                       textAlign: 'center',
                       fontSize: 22,
                       fontWeight: 800,
