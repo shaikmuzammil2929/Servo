@@ -12,7 +12,7 @@ const MENU_ITEMS = [
   { id: 'offers', label: 'Offers', icon: 'fa-tags', bg: '#EF4444' },
 ];
 
-export default function MenuDrawer({ isOpen, user, onClose, onNavigate }) {
+export default function MenuDrawer({ isOpen, user, onClose, onNavigate, onSwitchMode }) {
   if (!isOpen) return null;
 
   return (
@@ -132,6 +132,47 @@ export default function MenuDrawer({ isOpen, user, onClose, onNavigate }) {
                 <i className="fa-solid fa-chevron-right" style={{ color: '#94A3B8', fontSize: 13 }} />
               </button>
             ))}
+
+            {onSwitchMode && (
+              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8, marginTop: 14 }}>
+                <button
+                  onClick={() => {
+                    onSwitchMode('partner');
+                    onClose();
+                  }}
+                  style={{
+                    border: 'none',
+                    borderRadius: 12,
+                    padding: '10px 8px',
+                    background: '#DCFCE7',
+                    color: '#15803D',
+                    fontWeight: 800,
+                    fontSize: 12,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <i className="fa-solid fa-handshake" /> Partner App
+                </button>
+                <button
+                  onClick={() => {
+                    onSwitchMode('admin');
+                    onClose();
+                  }}
+                  style={{
+                    border: 'none',
+                    borderRadius: 12,
+                    padding: '10px 8px',
+                    background: '#DBEAFE',
+                    color: '#004EC4',
+                    fontWeight: 800,
+                    fontSize: 12,
+                    cursor: 'pointer',
+                  }}
+                >
+                  <i className="fa-solid fa-user-shield" /> Admin Panel
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Hyderabad Skyline & Bottom Wave */}

@@ -1,16 +1,18 @@
 import React, { useState } from 'react';
-import { OFFERS_LIST } from '../data/mockData';
+import { usePlatform } from '../context/PlatformContext';
 
 const OFFER_CATS = ['All Offers', 'Food', 'Rides', 'Home Services', 'Self Cars', 'Catering'];
 
 export default function OffersPage({ onNavigate }) {
+  const { state } = usePlatform();
   const [activeCat, setActiveCat] = useState('All Offers');
   const [copiedCode, setCopiedCode] = useState(null);
 
+  const activeOffers = state.offers.filter((o) => o.active !== false);
   const filtered =
     activeCat === 'All Offers'
-      ? OFFERS_LIST
-      : OFFERS_LIST.filter((o) => o.category === activeCat);
+      ? activeOffers
+      : activeOffers.filter((o) => o.category === activeCat);
 
   const handleCopy = (code) => {
     if (navigator.clipboard) {

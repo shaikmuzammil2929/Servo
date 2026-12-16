@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { FOOD_CATEGORIES, RESTAURANTS } from '../data/mockData';
+import { FOOD_CATEGORIES } from '../data/mockData';
+import { usePlatform } from '../context/PlatformContext';
 
 export default function FoodPage({ onPlaceOrder, user }) {
+  const { state } = usePlatform();
   const [search, setSearch] = useState('');
   const [vegOnly, setVegOnly] = useState(false);
   const [nonVegOnly, setNonVegOnly] = useState(false);
@@ -15,7 +17,7 @@ export default function FoodPage({ onPlaceOrder, user }) {
   const [paymentMode, setPaymentMode] = useState('UPI / Online');
   const [activeOrderTrack, setActiveOrderTrack] = useState(null);
 
-  const filteredRestaurants = RESTAURANTS.filter((res) => {
+  const filteredRestaurants = state.restaurants.filter((res) => {
     if (vegOnly && !res.isVegOnly) return false;
     if (nonVegOnly && res.isVegOnly) return false;
     if (fastOnly && !res.fastDelivery) return false;

@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { CITIES, INITIAL_ORDERS, USER_DEFAULT } from './data/mockData';
+import { CITIES } from './data/mockData';
+import { usePlatform } from './context/PlatformContext';
 import SplashScreen from './components/SplashScreen';
 import LoginScreen from './components/LoginScreen';
 import Header from './components/Header';
@@ -15,25 +16,35 @@ import RecentOrdersPage from './pages/RecentOrdersPage';
 import TotalHistoryPage from './pages/TotalHistoryPage';
 import OffersPage from './pages/OffersPage';
 import ProfilePage from './pages/ProfilePage';
+import PartnerApp from './partner/PartnerApp';
+import AdminApp from './admin/AdminApp';
 
 export default function App() {
+  const { state, updateState, placeOrder } = usePlatform();
+  const [appMode, setAppMode] = useState(() => {
+    const params = new URLSearchParams(window.location.search);
+    const m = params.get('mode');
+    if (m === 'partner' || m === 'admin') return m;
+    return 'customer';
+  });
   const [stage, setStage] = useState('splash'); // 'splash' | 'login' | 'app'
   const [page, setPage] = useState('home');
-  const [user, setUser] = useState(USER_DEFAULT);
-  const [city, setCity] = useState('Hyderabad');
-  const [orders, setOrders] = useState(INITIAL_ORDERS);
   const [menuOpen, setMenuOpen] = useState(false);
   const [showNotifs, setShowNotifs] = useState(false);
   const [unreadCount, setUnreadCount] = useState(1);
   const [showLocationModal, setShowLocationModal] = useState(false);
 
-  const handlePlaceOrder = (newOrder) => {
-    setOrders((prev) => [newOrder, ...prev]);
-    setUser((prev) => ({
-      ...prev,
-      totalSpent: prev.totalSpent + (newOrder.amount || 0),
-    }));
-  };
+  if (appMode === 'partner') {
+    return <PartnerApp onSwitchMode={setAppMode} />;
+  }
+
+  if (appMode === 'admin') {
+    return <AdminApp onSwitchMode={setAppMode} />;
+  }
+
+  const user = state.user;
+  const city = state.city;
+  const orders = state.orders;
 
   if (stage === 'splash') {
     return (
@@ -48,7 +59,7 @@ export default function App() {
       <div className="app-shell">
         <LoginScreen
           onLoginSuccess={({ name, phone }) => {
-            setUser((prev) => ({ ...prev, name, phone }));
+            updateState((prev) => ({ ...prev, user: { ...prev.user, name, phone } }));
             setStage('app');
           }}
         />
@@ -114,11 +125,11 @@ export default function App() {
 
       <div className="page-content">
         {page === 'home' && <HomePage onNavigate={setPage} />}
-        {page === 'food' && <FoodPage onPlaceOrder={handlePlaceOrder} user={user} />}
-        {page === 'rides' && <RidesPage onPlaceOrder={handlePlaceOrder} />}
-        {page === 'services' && <HomeServicesPage onPlaceOrder={handlePlaceOrder} />}
-        {page === 'selfdrive' && <SelfDrivePage city={city} onPlaceOrder={handlePlaceOrder} />}
-        {page === 'catering' && <CateringPage onPlaceOrder={handlePlaceOrder} />}
+        {page === 'food' && <FoodPage onPlaceOrder={placeOrder} user={user} />}
+        {page === 'rides' && <RidesPage onPlaceOrder={placeOrder} />}
+        {page === 'services' && <HomeServicesPage onPlaceOrder={placeOrder} />}
+        {page === 'selfdrive' && <SelfDrivePage city={city} onPlaceOrder={placeOrder} />}
+        {page === 'catering' && <CateringPage onPlaceOrder={placeOrder} />}
         {page === 'orders' && (
           <RecentOrdersPage orders={orders} onBack={() => setPage('home')} onNavigate={setPage} />
         )}
@@ -128,7 +139,7 @@ export default function App() {
           <ProfilePage
             user={user}
             ordersCount={orders.length}
-            onUpdateUser={setUser}
+            onUpdateUser={(u) => updateState({ user: u })}
             onNavigate={setPage}
             onLogout={() => {
               setPage('home');
@@ -145,6 +156,7 @@ export default function App() {
         user={user}
         onClose={() => setMenuOpen(false)}
         onNavigate={setPage}
+        onSwitchMode={setAppMode}
       />
 
       {/* Notifications Sheet */}
@@ -152,17 +164,13 @@ export default function App() {
         <div className="modal-backdrop" onClick={() => setShowNotifs(false)}>
           <div className="modal-sheet" onClick={(e) => e.stopPropagation()}>
             <h2 style={{ fontSize: 19, fontWeight: 800, marginBottom: 12 }}>Notifications</h2>
-            <div style={{ background: '#F0FDF4', borderRadius: 14, padding: 12, marginBottom: 10 }}>
-              <strong style={{ color: '#15803D', fontSize: 13.5 }}>50% OFF Food Fest!</strong>
-              <p style={{ fontSize: 12.5, color: '#4B5563', marginTop: 2 }}>
-                Use code FOOD50 on your next order from Paradise Biryani or Domino&apos;s Pizza.
-              </p>
-            </div>
-            <div style={{ background: '#F8FAFC', borderRadius: 14, padding: 12 }}>
-              <strong style={{ fontSize: 13.5 }}>Parcel #PC34521 In Transit</strong>
-              <p style={{ fontSize: 12.5, color: '#4B5563', marginTop: 2 }}>
-                Your Hyderabad → Warangal parcel is out for delivery.
-              </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {state.notifications.map((n) => (
+                <div key={n.id} style={{ background: '#F0FDF4', borderRadius: 14, padding: 12 }}>
+                  <strong style={{ color: '#15803D', fontSize: 13.5 }}>{n.title}</strong>
+                  <p style={{ fontSize: 12.5, color: '#4B5563', marginTop: 2 }}>{n.message}</p>
+                </div>
+              ))}
             </div>
             <button className="btn-green" style={{ width: '100%', marginTop: 14 }} onClick={() => setShowNotifs(false)}>
               Close
@@ -181,7 +189,7 @@ export default function App() {
                 <button
                   key={c}
                   onClick={() => {
-                    setCity(c);
+                    updateState({ city: c });
                     setShowLocationModal(false);
                   }}
                   style={{

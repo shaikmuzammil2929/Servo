@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
-import { SELF_DRIVE_CARS } from '../data/mockData';
+import { usePlatform } from '../context/PlatformContext';
 
 export default function SelfDrivePage({ city, onPlaceOrder }) {
+  const { state } = usePlatform();
   const [view, setView] = useState('landing'); // 'landing' | 'list' | 'details'
   const [carType, setCarType] = useState('All');
-  const [selectedCar, setSelectedCar] = useState(SELF_DRIVE_CARS[3]);
+  const [selectedCar, setSelectedCar] = useState(state.cars[3] || state.cars[0]);
   const [plan, setPlan] = useState('Daily');
   const [pickupDate, setPickupDate] = useState('12 Jan, 10:00 AM');
   const [dropoffDate, setDropoffDate] = useState('14 Jan, 10:00 AM');
@@ -12,7 +13,7 @@ export default function SelfDrivePage({ city, onPlaceOrder }) {
   const [bookingConfirmed, setBookingConfirmed] = useState(null);
 
   const filteredCars =
-    carType === 'All' ? SELF_DRIVE_CARS : SELF_DRIVE_CARS.filter((c) => c.type === carType);
+    carType === 'All' ? state.cars : state.cars.filter((c) => c.type === carType);
 
   const handleBookCar = () => {
     const price =
